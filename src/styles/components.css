@@ -1,0 +1,239 @@
+/* ============================================================
+   通用组件：悬浮音乐开关 / Polaroid 弹层 / CSS 礼物盒
+   ============================================================ */
+
+/* ---- 音乐开关 ---- */
+.music-toggle {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-bright);
+  background: rgba(14, 26, 50, 0.66);
+  border: 1px solid rgba(246, 215, 137, 0.28);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 0.15s ease,
+    color 0.3s ease;
+}
+
+.music-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.music-toggle:active {
+  transform: scale(0.92);
+}
+
+.music-toggle.is-muted {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.music-toggle.is-pulsing svg {
+  animation: note-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes note-pulse {
+  50% { opacity: 0.65; }
+}
+
+/* ---- Polaroid 弹层 ---- */
+.polaroid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(4, 9, 20, 0.78);
+  backdrop-filter: blur(4px);
+  transition: opacity 0.35s ease;
+}
+
+.polaroid-overlay.is-closing {
+  opacity: 0;
+}
+
+.polaroid-card {
+  position: relative;
+  width: min(78vw, 330px);
+  background: var(--paper);
+  padding: 13px 13px 8px;
+  border-radius: 4px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  transform: rotate(-2.4deg);
+  animation: polaroid-in 0.5s cubic-bezier(0.18, 1.35, 0.4, 1) both;
+}
+
+@keyframes polaroid-in {
+  from {
+    opacity: 0;
+    transform: rotate(-6deg) scale(0.72) translateY(30px);
+  }
+}
+
+.polaroid-overlay.is-closing .polaroid-card {
+  opacity: 0;
+  transform: rotate(-2.4deg) scale(0.9);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* 顶部胶带 */
+.polaroid-card::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 92px;
+  height: 26px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(233, 206, 138, 0.82);
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.polaroid-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 2px;
+  background: #ddd6c4;
+}
+
+.polaroid-caption {
+  font-family: 'Segoe Script', 'Bradley Hand', 'Kaiti SC', 'KaiTi', 'STKaiti', cursive;
+  color: #4c4234;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.7;
+  padding: 12px 6px 10px;
+}
+
+.polaroid-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 22, 44, 0.92);
+  border: 1px solid rgba(246, 215, 137, 0.4);
+  color: var(--gold-bright);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.polaroid-close:active {
+  transform: scale(0.9);
+}
+
+/* ---- CSS 礼物盒（树场景小盒 / 终章大盒共用） ---- */
+.gift-box {
+  position: relative;
+  display: block;
+}
+
+.gift-glow {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 215, 137, 0.3), transparent 65%);
+  animation: glow-breathe 2.8s ease-in-out infinite;
+}
+
+@keyframes glow-breathe {
+  50% {
+    opacity: 0.75;
+    transform: scale(1.1);
+  }
+}
+
+.gift-body {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  height: 64%;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #b6484d, #8e3038);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.16),
+    0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.gift-lid {
+  position: absolute;
+  top: 24%;
+  left: 0;
+  right: 0;
+  height: 21%;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #c85a5e, #a03a40);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.gift-ribbon-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 15%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #d9a44e, #f4d795, #d9a44e);
+}
+
+.gift-bow {
+  position: absolute;
+  top: -46%;
+  left: 50%;
+  width: 46%;
+  height: 62%;
+  transform: translateX(-50%);
+}
+
+.gift-bow::before,
+.gift-bow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 46%;
+  height: 100%;
+  border: 3px solid var(--gold);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.gift-bow::before {
+  left: 2%;
+  transform: rotate(-20deg);
+}
+
+.gift-bow::after {
+  right: 2%;
+  transform: rotate(20deg);
+}
+
+.gift-knot {
+  position: absolute;
+  top: -18%;
+  left: 50%;
+  width: 12%;
+  height: 16%;
+  transform: translateX(-50%) rotate(45deg);
+  background: linear-gradient(135deg, #f4d795, #d9a44e);
+  border-radius: 3px;
+  z-index: 3;
+}

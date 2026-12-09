@@ -1,0 +1,153 @@
+/* ============================================================
+   Final Surprise 场景：礼物盒开盒 → 最终祝福卡片
+   ============================================================ */
+
+.finale-gift-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.finale-gift-wrap.is-done {
+  display: none;
+}
+
+.finale-gift {
+  padding: 24px;
+  transition: transform 0.2s ease;
+}
+
+.finale-gift:hover {
+  transform: scale(1.05);
+}
+
+.finale-gift:active {
+  transform: scale(0.96);
+}
+
+.finale-gift .gift-box {
+  width: 96px;
+  height: 92px;
+  transform: scale(1.15);
+}
+
+.finale-gift-label {
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  color: rgba(246, 215, 137, 0.7);
+}
+
+/* 开盒动画：盖子飞出 + 光晕爆闪 */
+.is-opening .gift-lid {
+  animation: lid-off 0.95s cubic-bezier(0.3, 1.5, 0.4, 1) forwards;
+}
+
+.is-opening .gift-glow {
+  animation: glow-flash 0.95s ease forwards;
+}
+
+@keyframes lid-off {
+  35% {
+    transform: translateY(-34px) rotate(-9deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-72px) rotate(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes glow-flash {
+  0% { opacity: 0.45; }
+  45% { opacity: 1; transform: scale(1.5); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+
+/* ---- 祝福卡片 ---- */
+.finale-reveal {
+  width: 100%;
+  max-width: 520px;
+  padding: 12px 20px calc(env(safe-area-inset-bottom) + 30px);
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+/* hidden 属性优先级高于上面的 display:flex */
+.finale-reveal[hidden] {
+  display: none;
+}
+
+.finale-reveal.is-show {
+  opacity: 1;
+  transform: none;
+}
+
+.finale-card {
+  width: 100%;
+  text-align: center;
+  padding: 26px 24px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(20, 36, 68, 0.78), rgba(8, 16, 34, 0.88));
+  border: 1px solid rgba(246, 215, 137, 0.22);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.finale-photo {
+  width: min(64vw, 250px);
+  margin: 0 auto 20px;
+  background: var(--paper);
+  padding: 10px 10px 14px;
+  border-radius: 3px;
+  transform: rotate(2.6deg);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.finale-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.finale-heading {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(22px, 6vw, 30px);
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+  margin-bottom: 14px;
+}
+
+.finale-body {
+  color: #d5deee;
+  font-size: 15px;
+  line-height: 2;
+  white-space: pre-line;
+  margin-bottom: 14px;
+}
+
+.finale-signature {
+  color: var(--ink-dim);
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-opening .gift-lid,
+  .is-opening .gift-glow {
+    animation-duration: 0.3s;
+  }
+}

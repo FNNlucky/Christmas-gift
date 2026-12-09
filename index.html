@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#081226" />
+    <meta
+      name="description"
+      content="一份可以互动的圣诞礼物网页：点亮圣诞树，收集回忆，打开最后的惊喜。"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Merry Christmas · 一份圣诞礼物</title>
+  </head>
+  <body>
+    <!-- 全局飘雪 / 粒子画布，常驻所有场景之后 -->
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- 场景挂载点：Opening → Tree → Finale -->
+    <main id="scene-root" aria-live="polite"></main>
+
+    <!-- 音乐开关（悬浮，右下角） -->
+    <div id="music-root"></div>
+
+    <!-- 预览 Creator 成品时的「返回制作」悬浮按钮（默认隐藏） -->
+    <button id="back-to-create" class="back-to-create" type="button" hidden>✎ 返回制作</button>
+
+    <!-- 弹层挂载点：Polaroid 照片 / 最终惊喜 -->
+    <div id="modal-root"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

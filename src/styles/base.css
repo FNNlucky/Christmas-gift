@@ -1,0 +1,173 @@
+/* ============================================================
+   基础样式：设计变量 / 重置 / 场景容器与过场 / 通用按钮
+   设计方向：深蓝雪夜 · 暖金灯光 · 少量绯红点缀
+   ============================================================ */
+
+:root {
+  --night-1: #14294f;
+  --night-2: #0c1a38;
+  --night-3: #060e20;
+  --gold: #e2b563;
+  --gold-bright: #f6d789;
+  --gold-deep: #b98a3e;
+  --red: #c85a5e;
+  --ink: #eef3fa;
+  --ink-dim: #a9b8d3;
+  --paper: #f8f3e7;
+  --serif: Georgia, 'Times New Roman', 'Songti SC', 'STSong', 'SimSun', serif;
+  --sans: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  overflow: hidden;
+  background: radial-gradient(
+    120% 85% at 50% -5%,
+    var(--night-1) 0%,
+    var(--night-2) 46%,
+    var(--night-3) 100%
+  );
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 层级：背景 < 飘雪画布 < 场景 < 弹层 < 音乐按钮 */
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#scene-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+}
+
+#modal-root {
+  z-index: 50;
+}
+
+#music-root {
+  z-index: 60;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scene-enter {
+  animation: scene-in 0.6s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+.scene-leave {
+  animation: scene-out 0.42s ease both;
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+}
+
+@keyframes scene-out {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ---- 通用按钮 ---- */
+.btn-primary {
+  display: inline-block;
+  padding: 15px 38px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f4d795, #dcaa52);
+  color: #46320f;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  box-shadow:
+    0 10px 34px rgba(224, 171, 82, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.3s ease;
+  animation: cta-breathe 3s ease-in-out infinite;
+}
+
+.btn-primary:hover {
+  box-shadow:
+    0 14px 44px rgba(224, 171, 82, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+@keyframes cta-breathe {
+  50% {
+    box-shadow:
+      0 10px 44px rgba(224, 171, 82, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+}
+
+.btn-ghost {
+  border: 1px solid rgba(246, 215, 137, 0.45);
+  color: var(--gold-bright);
+  padding: 10px 26px;
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  transition: background 0.25s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(246, 215, 137, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-enter,
+  .scene-leave,
+  .btn-primary {
+    animation: none;
+  }
+}

@@ -1,0 +1,134 @@
+/* ============================================================
+   Opening 场景：雪夜标题页
+   ============================================================ */
+
+.opening-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 24px;
+  gap: clamp(4px, 1.4vh, 14px);
+  max-width: 640px;
+}
+
+/* 内容逐行浮现 */
+.opening-inner > * {
+  animation: opening-rise 0.8s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+.opening-inner > *:nth-child(1) { animation-delay: 0.15s; }
+.opening-inner > *:nth-child(2) { animation-delay: 0.3s; }
+.opening-inner > *:nth-child(3) { animation-delay: 0.45s; }
+.opening-inner > *:nth-child(4) { animation-delay: 0.55s; }
+.opening-inner > *:nth-child(5) { animation-delay: 0.65s; }
+.opening-inner > *:nth-child(6) { animation-delay: 0.85s; }
+.opening-inner > *:nth-child(7) { animation-delay: 1s; }
+
+@keyframes opening-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.opening-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.opening-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(42px, 11vw, 78px);
+  line-height: 1.12;
+  background: linear-gradient(180deg, #fbe9bd 15%, var(--gold) 68%, var(--gold-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(230, 180, 95, 0.3));
+}
+
+.opening-to {
+  margin-top: clamp(10px, 2.5vh, 22px);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: rgba(233, 240, 252, 0.55);
+}
+
+.opening-recipient {
+  font-family: var(--serif);
+  font-size: clamp(24px, 6.4vw, 36px);
+  letter-spacing: 0.12em;
+  color: #f3e7cb;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.opening-recipient::before,
+.opening-recipient::after {
+  content: '';
+  width: clamp(28px, 8vw, 56px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(246, 215, 137, 0.55));
+}
+
+.opening-recipient::after {
+  transform: scaleX(-1);
+}
+
+.opening-subtitle {
+  margin-top: clamp(8px, 2vh, 18px);
+  color: var(--ink-dim);
+  font-size: clamp(14px, 3.8vw, 16px);
+  line-height: 1.9;
+  max-width: 30em;
+}
+
+.opening-cta {
+  margin-top: clamp(14px, 3.6vh, 32px);
+}
+
+.opening-sound-hint {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* 制作器入口：默认演示页可见；部署成品包（body.is-gift）时隐藏 */
+.creator-entry {
+  margin-top: clamp(14px, 3vh, 24px);
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 215, 137, 0.4);
+  color: var(--gold-bright);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  background: rgba(246, 215, 137, 0.06);
+  transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.creator-entry:hover {
+  background: rgba(246, 215, 137, 0.16);
+}
+
+.creator-entry:active {
+  transform: scale(0.97);
+}
+
+body.is-gift .creator-entry {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-inner > * {
+    animation: none;
+  }
+}

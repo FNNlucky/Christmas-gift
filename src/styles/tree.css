@@ -1,0 +1,294 @@
+/* ============================================================
+   Christmas Tree 场景：SVG 圣诞树 + 可点击装饰物 + 灯串 + 礼物盒
+   ============================================================ */
+
+.tree-head {
+  width: 100%;
+  padding: calc(env(safe-area-inset-top) + 20px) 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.tree-hint {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--ink-dim);
+  text-align: center;
+}
+
+.tree-progress {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tree-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  transition:
+    background 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.tree-dot.is-lit {
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px rgba(246, 215, 137, 0.85);
+}
+
+.tree-count {
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 舞台：WebGL 粒子树画布铺满，装饰物锚在实时投影的树包围盒上 */
+.tree-stage {
+  position: relative;
+  flex: 1;
+  width: min(94vw, 560px);
+  margin: 4px auto 0;
+}
+
+.tree-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 树包围盒锚点容器（JS 按投影实时定位），装饰物与礼物盒都在其内 */
+.tree-anchor {
+  position: absolute;
+  animation: anchor-fade 1s ease 0.2s both;
+}
+
+@keyframes anchor-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* SVG 兜底树（WebGL 不可用时） */
+.tree-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tree-shadow {
+  fill: rgba(0, 0, 0, 0.4);
+}
+
+.tree-trunk {
+  fill: #4a3527;
+}
+
+.tree-tier {
+  stroke: rgba(246, 215, 137, 0.1);
+  stroke-width: 1;
+}
+
+.tree-tier.t3 { fill: #1e3d2b; }
+.tree-tier.t2 { fill: #234631; }
+.tree-tier.t1 { fill: #1a3826; }
+
+.bulb-wire {
+  stroke: rgba(8, 18, 13, 0.75);
+  stroke-width: 1.4;
+  fill: none;
+}
+
+.bulb {
+  fill: #2e4a37;
+  opacity: 0.85;
+  transition: fill 0.3s ease;
+}
+
+.bulb.is-lit {
+  fill: var(--on);
+  filter: drop-shadow(0 0 5px var(--on));
+  animation: bulb-twinkle 1.7s ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes bulb-twinkle {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+/* 树顶星：完成前隐藏（按钮图标替代），全亮后浮现并脉动 */
+.topper-halo {
+  fill: rgba(246, 215, 137, 0.14);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.topper-star {
+  fill: var(--gold-bright);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.is-complete .topper-halo {
+  opacity: 1;
+  animation: halo-pulse 2.6s ease-in-out infinite;
+}
+
+.is-complete .topper-star {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(246, 215, 137, 0.9));
+  animation: star-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes star-pulse {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(246, 215, 137, 0.7)); }
+  50% { filter: drop-shadow(0 0 16px rgba(246, 215, 137, 1)); }
+}
+
+@keyframes halo-pulse {
+  0%, 100% { fill: rgba(246, 215, 137, 0.1); }
+  50% { fill: rgba(246, 215, 137, 0.2); }
+}
+
+/* ---- 装饰物按钮 ---- */
+.tree-ornaments {
+  position: absolute;
+  inset: 0;
+}
+
+.ornament {
+  position: absolute;
+  width: 15.5%;
+  min-width: 46px;
+  max-width: 62px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #d8c9a5;
+  transition:
+    color 0.5s ease,
+    transform 0.2s ease,
+    opacity 0.3s ease;
+}
+
+.ornament svg {
+  width: 76%;
+  height: 76%;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+  animation: ornament-bob 3.4s ease-in-out infinite alternate;
+}
+
+.ornament:hover {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+@keyframes ornament-bob {
+  from { transform: translateY(-2px); }
+  to { transform: translateY(3px); }
+}
+
+.ornament.is-used {
+  color: var(--gold-bright);
+  opacity: 0.9;
+  cursor: default;
+}
+
+.ornament.is-used svg {
+  animation: none;
+}
+
+.ornament.is-used::after {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 215, 137, 0.3);
+}
+
+/* ---- 神秘礼物盒插槽（树下） ---- */
+.gift-slot {
+  position: absolute;
+  left: 50%;
+  bottom: -3.5%;
+  transform: translateX(-50%) translateY(16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    visibility 0s 0.7s;
+}
+
+.gift-slot.is-show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    visibility 0s 0s;
+}
+
+.gift-hit {
+  padding: 8px;
+  transition: transform 0.2s ease;
+}
+
+.gift-hit:hover {
+  transform: scale(1.06);
+}
+
+.gift-hit .gift-box {
+  width: 62px;
+  height: 60px;
+}
+
+.gift-slot-label {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  text-transform: uppercase;
+  color: rgba(246, 215, 137, 0.72);
+}
+
+/* ---- 短句 toast ---- */
+.tree-toast {
+  position: absolute;
+  bottom: 13%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  max-width: 82vw;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: rgba(10, 20, 40, 0.78);
+  border: 1px solid rgba(246, 215, 137, 0.25);
+  backdrop-filter: blur(6px);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: #f0e6cf;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.tree-toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%);
+}
